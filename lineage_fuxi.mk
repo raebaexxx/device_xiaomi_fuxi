@@ -23,7 +23,10 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 # Inherit crDroid configurations
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Remove unwanted packages
+# Remove unwanted packages. RemovePackages uses LOCAL_OVERRIDES_MODULES,
+# which is applied while expanding the product module list, before the
+# modules are built. This is not an install-time deletion: the listed
+# packages never enter the build graph.
 PRODUCT_PACKAGES += \
     RemovePackages
 
