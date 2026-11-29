@@ -17,6 +17,9 @@ TARGET_DISABLE_MATLOG := true
 # CrDroid faceunlock support
 TARGET_FACE_UNLOCK_SUPPORTED := true
 
+# Use the stock Xiaomi GMS client ID
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
 # Inherit crDroid configurations
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
