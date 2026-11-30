@@ -45,4 +45,4 @@ PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=Qualcomm
 
-BUILD_FINGERPRINT := Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.307.0.WMCCNXM:user/release-keys
+BUILD_FINGERPRINT := Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys
