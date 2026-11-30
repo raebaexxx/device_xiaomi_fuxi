@@ -19,8 +19,12 @@ LOCAL_OVERRIDES_MODULES := \
     GameSpace \
     Glimpse \
     Jelly \
+    LatinIME \
+    LineageSetupWizard \
     OmniJaws \
+    Provision \
     Recorder \
+    Seedvault \
     Twelve \
     messaging
 
