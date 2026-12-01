@@ -1,0 +1,55 @@
+diff --git a/packages/SystemUI/res/values/config.xml b/packages/SystemUI/res/values/config.xml
+index e25cf317f..38fab666c 100644
+--- a/packages/SystemUI/res/values/config.xml
++++ b/packages/SystemUI/res/values/config.xml
+@@ -718,6 +718,10 @@
+          when the double-press power gesture is used. Ignored if empty. -->
+     <string translatable="false" name="config_cameraGesturePackage"></string>
+ 
++    <!-- Optional explicit component to launch for the camera gesture, e.g.
++         "com.android.camera/.Camera". If empty, the intent is resolved normally. -->
++    <string translatable="false" name="config_cameraGestureComponent"></string>
++
+     <!-- Whether a transition of ACTIVITY_TYPE_DREAM to the home app should play a home sound
+          effect -->
+     <bool name="config_playHomeSoundAfterDream">false</bool>
+diff --git a/packages/SystemUI/src/com/android/systemui/camera/CameraIntents.kt b/packages/SystemUI/src/com/android/systemui/camera/CameraIntents.kt
+index 113758621..417315a6d 100644
+--- a/packages/SystemUI/src/com/android/systemui/camera/CameraIntents.kt
++++ b/packages/SystemUI/src/com/android/systemui/camera/CameraIntents.kt
+@@ -16,6 +16,7 @@
+ 
+ package com.android.systemui.camera
+ 
++import android.content.ComponentName
+ import android.content.Context
+ import android.content.Intent
+ import android.content.pm.PackageManager
+@@ -57,9 +58,27 @@ class CameraIntents {
+         fun getSecureCameraIntent(context: Context, userId: Int): Intent {
+             val intent = Intent(DEFAULT_SECURE_CAMERA_INTENT_ACTION)
+             getOverrideCameraPackage(context, userId)?.let { intent.setPackage(it) }
++            getOverrideCameraComponent(context)?.let { intent.component = it }
+             return intent.addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
+         }
+ 
++        /**
++         * Returns the explicit camera component configured for the camera gesture, if any.
++         *
++         * A device can have multiple activities handling the secure camera intent (e.g. a
++         * main camera activity and an assistant camera activity). An explicit component
++         * avoids the resolver dialog when the camera is launched from the lock screen.
++         */
++        @JvmStatic
++        fun getOverrideCameraComponent(context: Context): ComponentName? {
++            val component = context.resources.getString(R.string.config_cameraGestureComponent)
++            return if (TextUtils.isEmpty(component)) {
++                null
++            } else {
++                ComponentName.unflattenFromString(component)
++            }
++        }
++
+         @JvmStatic
+         fun isSecureCameraIntent(intent: Intent?): Boolean {
+             return intent?.getAction()?.equals(DEFAULT_SECURE_CAMERA_INTENT_ACTION) ?: false
