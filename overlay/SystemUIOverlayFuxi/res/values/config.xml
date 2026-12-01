@@ -51,4 +51,8 @@
         <item>0</item>
         <item>0</item>
     </integer-array>
+
+    <!-- Launch MiuiCamera's main activity directly from the lock screen camera
+         affordance instead of resolving between its two secure-camera handlers. -->
+    <string name="config_cameraGestureComponent" translatable="false">com.android.camera/.Camera</string>
 </resources>
