@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Secure Element resources (stock OS3.0.310)
+PRODUCT_PACKAGES += \
+    SecureElementResTarget_Vendor
+
 # Inherit from sm8550-common
 TARGET_HAS_UDFPS := true
 $(call inherit-product, device/xiaomi/sm8550-common/common.mk)
