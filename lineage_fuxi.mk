@@ -6,6 +6,10 @@
 
 # Inherit common AOSP configurations
 $(call inherit-product, build/make/target/product/full_base_telephony.mk)
+
+# This product is 64-bit only. Select init.zygote64.rc instead of the
+# 64/32-bit zygote script, which would try to start a missing app_process32.
+ZYGOTE_FORCE_64 := true
 $(call inherit-product, build/make/target/product/core_64_bit.mk)
 
 # Inherit device-specific configurations
