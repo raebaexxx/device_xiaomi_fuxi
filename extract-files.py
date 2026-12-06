@@ -81,6 +81,17 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .regex_replace('xml=version', 'xml version'),
     (
+        'odm/etc/camera/sceneDetection.xml',
+        'odm/etc/camera/xiaomiSceneDetection.xml',
+    ): blob_fixup()
+        .regex_replace(
+            '<indoors_no_se_enable>1</indoors_no_se_enable>',
+            '<indoors_no_se_enable>0</indoors_no_se_enable>',
+        ),
+    'odm/etc/camera/camxoverridesettings.txt': blob_fixup()
+        .regex_replace('videoSATSupportedRange=0x03', 'videoSATSupportedRange=0x13')
+        .regex_replace('multiCameraFrameSyncMask=0x1', 'multiCameraFrameSyncMask=0'),
+    (
         'odm/etc/camera/mihal_overlap/overlap_config.json',
         'odm/etc/camera/mihal_overlap/proj_overlap_config.json'
     ): blob_fixup()
