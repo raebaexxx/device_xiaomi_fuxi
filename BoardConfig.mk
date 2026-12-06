@@ -37,7 +37,7 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="fuxi-user 16 BP2A.250605.031.A3 OS3.0.310.0.WMCCNXM release-keys" \
-    BuildFingerprint=Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys \
+    BuildFingerprint=Xiaomi/fuxi/missi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 

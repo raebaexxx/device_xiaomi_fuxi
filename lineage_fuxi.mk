@@ -38,11 +38,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_DEVICE := fuxi
 PRODUCT_NAME := lineage_fuxi
 PRODUCT_BRAND := Xiaomi
-PRODUCT_MODEL := Xiaomi 13
+# Stock model for attestation/Play Integrity. The marketing name stays
+# "Xiaomi 13" via ro.product.marketname in device/xiaomi/fuxi/system.prop.
+PRODUCT_MODEL := 2211133C
 PRODUCT_MANUFACTURER := Xiaomi
 
 # SoC identity used by Build.SOC_MANUFACTURER (e.g. Device RKP / TrickyStore)
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.soc.manufacturer=Qualcomm
+    ro.soc.manufacturer=QTI
 
-BUILD_FINGERPRINT := Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys
+BUILD_FINGERPRINT := Xiaomi/fuxi/missi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys
