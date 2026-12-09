@@ -89,7 +89,7 @@ blob_fixups: blob_fixups_user_type = {
             '<indoors_no_se_enable>0</indoors_no_se_enable>',
         ),
     'odm/etc/camera/camxoverridesettings.txt': blob_fixup()
-        .regex_replace('videoSATSupportedRange=0x03', 'videoSATSupportedRange=0x13')
+        .regex_replace('videoSATSupportedRange=0x03', 'videoSATSupportedRange=0x1F')
         .regex_replace('multiCameraFrameSyncMask=0x1', 'multiCameraFrameSyncMask=0'),
     (
         'odm/etc/camera/mihal_overlap/overlap_config.json',
