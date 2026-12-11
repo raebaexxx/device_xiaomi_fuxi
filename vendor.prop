@@ -3,3 +3,6 @@ persist.vendor.enable.sat.dualcam=0
 
 # Fingerprint
 persist.vendor.fingerprint.sensor_location=540|2150|105
+
+# Sensors
+persist.vendor.debug.collision.disable=true
