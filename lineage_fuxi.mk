@@ -21,8 +21,9 @@ TARGET_DISABLE_MATLOG := true
 # CrDroid faceunlock support
 TARGET_FACE_UNLOCK_SUPPORTED := true
 
-# Use the stock Xiaomi GMS client ID
-PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+# SoC identity used by Build.SOC_MANUFACTURER (e.g. Device RKP / TrickyStore)
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.soc.manufacturer=Qualcomm
 
 # Inherit crDroid configurations
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
@@ -39,13 +40,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_DEVICE := fuxi
 PRODUCT_NAME := lineage_fuxi
 PRODUCT_BRAND := Xiaomi
-# Stock model for attestation/Play Integrity. The marketing name stays
-# "Xiaomi 13" via ro.product.marketname in device/xiaomi/fuxi/system.prop.
 PRODUCT_MODEL := 2211133C
 PRODUCT_MANUFACTURER := Xiaomi
 
-# SoC identity used by Build.SOC_MANUFACTURER (e.g. Device RKP / TrickyStore)
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.soc.manufacturer=QTI
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 BUILD_FINGERPRINT := Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="fuxi-user 16 BP2A.250605.031.A3 OS3.0.310.0.WMCCNXM release-keys" \
+    BuildFingerprint=Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys \
+    DeviceName=fuxi \
+    DeviceProduct=fuxi
