@@ -93,6 +93,11 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             '<indoors_no_se_enable>1</indoors_no_se_enable>',
             '<indoors_no_se_enable>0</indoors_no_se_enable>',
+        )
+        .regex_replace(
+            r'(<dxo_nightview_3 feature="tele" enable="true">\s*'
+            r'<dxo_nightview_extreme_dark_lux>)(?:405|410)(\.0|)(<)',
+            r'\g<1>375\g<2>\g<3>',
         ),
     'odm/etc/camera/camxoverridesettings.txt': blob_fixup()
         .regex_replace('videoSATSupportedRange=0x03', 'videoSATSupportedRange=0x1F')
