@@ -23,6 +23,7 @@
 #include <display/drm/mi_disp.h>
 #include <hidl/HidlTransportSupport.h>
 #include <utils/RefBase.h>
+#include <utils/SystemClock.h>
 
 #include "LuxGate.h"
 
@@ -37,6 +38,12 @@ constexpr char kDispFeaturePath[] = "/dev/mi_display/disp_feature";
 // kernel/xiaomi/sm8550-modules/qcom/opensource/display-drivers/include/uapi/
 // display/drm/mi_disp.h.
 constexpr uint32_t kFrameCommitEvent = 13;
+
+// Content compensation only needs to keep up with the ambient light sensor,
+// not the display refresh rate. Frame commits arrive at up to 120 Hz; letting
+// each one trigger a CWB capture hammers the composer with CWB setup/teardown
+// (and a burst of SDM/perf warnings) for no extra accuracy.
+constexpr int64_t kMinSampleIntervalMs = 300;
 
 // Layout of the stock library, which is pinned by sha1 in proprietary-files.txt.
 // CitSensorService keeps its sp<algo> (the "Als" instance) here:
@@ -216,6 +223,7 @@ class FrameTrigger {
                 if (powerMode == MI_DISP_POWER_ON && !mFrameEvents) {
                     // Ambient light may have changed while the panel was off
                     als::LuxGate::instance().reset();
+                    mLastSampleMs = -1;
                 }
                 setFrameEvents(powerMode == MI_DISP_POWER_ON);
                 break;
@@ -238,8 +246,13 @@ class FrameTrigger {
             }
             return;
         }
+        const int64_t now = android::uptimeMillis();
+        if (mLastSampleMs >= 0 && now - mLastSampleMs < kMinSampleIntervalMs) {
+            return;
+        }
         // Samples only while the library is armed by raw sensor data; it ignores
         // requests within 250 ms of the screen turning on.
+        mLastSampleMs = now;
         mCompensation.requestFramebuffer(mCompensation.algo, MI_DISP_PRIMARY);
     }
 
@@ -247,6 +260,7 @@ class FrameTrigger {
     android::base::unique_fd mFd;
     bool mFrameEvents = false;
     bool mWarnedNoCwb = false;
+    int64_t mLastSampleMs = -1;
 };
 
 }  // namespace

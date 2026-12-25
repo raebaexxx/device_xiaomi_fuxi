@@ -6,3 +6,6 @@ persist.vendor.fingerprint.sensor_location=540|2150|105
 
 # Sensors
 persist.vendor.debug.collision.disable=true
+log.tag.als-compensation=W
+log.tag.libsensor-parseRGB=W
+log.tag.libsensor-displayalgo=W
