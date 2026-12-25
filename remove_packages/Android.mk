@@ -21,6 +21,7 @@ LOCAL_OVERRIDES_MODULES := \
     Jelly \
     OmniJaws \
     Recorder \
+    Sandbox \
     Twelve \
     messaging
 
