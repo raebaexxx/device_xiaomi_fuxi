@@ -491,11 +491,11 @@
 
     <!-- AOD wallpaper -->
     <bool name="config_dozeSupportsAodWallpaper">true</bool>
-    <!-- Xiaomi Fast Charging status -->
-    <bool name="config_hasTurboPowerCharger">true</bool>
-    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/qcom-battery/quick_charge_type</string>
-    <string name="config_oemFastChargerStatusPath2" translatable="false"></string>
-    <string name="config_oemFastChargerStatusValue" translatable="false">4</string>
+
+    <!-- Xiaomi Fast Charging status (PixelOS battery service) -->
+    <string-array name="config_oemFastChargerStatusPaths" translatable="false">
+        <item>/sys/class/qcom-battery/quick_charge_type;4</item>
+    </string-array>
 
      <!-- Refresh rate to lock to in the low brightness zone defined above, to avoid gamma mismatch flicker on 60/120 Hz switches. -->
     <integer name="config_defaultRefreshRateInZone">120</integer>

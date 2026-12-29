@@ -8,38 +8,29 @@
 $(call inherit-product, build/make/target/product/full_base_telephony.mk)
 $(call inherit-product, build/make/target/product/core_64_bit_only.mk)
 
+# Official build & updater configuration
+IS_OFFICIAL := true
+
 # Inherit device-specific configurations
 $(call inherit-product, device/xiaomi/fuxi/device.mk)
 
-# Skip MatLog
-TARGET_DISABLE_MATLOG := true
+# Bootanimation resolution (used by vendor/custom/config/common.mk)
+TARGET_SCREEN_WIDTH := 1080
 
-# CrDroid faceunlock support
-TARGET_FACE_UNLOCK_SUPPORTED := true
-
-# SoC identity used by Build.SOC_MANUFACTURER (e.g. Device RKP / TrickyStore)
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.soc.manufacturer=Qualcomm
-
-# Inherit crDroid configurations
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
-# Remove unwanted packages. RemovePackages uses LOCAL_OVERRIDES_MODULES,
-# which is applied while expanding the product module list, before the
-# modules are built. This is not an install-time deletion: the listed
-# packages never enter the build graph.
-PRODUCT_PACKAGES += \
-    RemovePackages
-
--include vendor/lineage-priv/keys/keys.mk
+# Inherit PixelOS configurations
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 PRODUCT_DEVICE := fuxi
-PRODUCT_NAME := lineage_fuxi
+PRODUCT_NAME := custom_fuxi
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MODEL := 2211133C
 PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+# SoC identity used by Build.SOC_MANUFACTURER
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.soc.manufacturer=Qualcomm
 
 BUILD_FINGERPRINT := Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys
 
