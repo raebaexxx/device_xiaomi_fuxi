@@ -13,7 +13,9 @@ include device/xiaomi/sm8550-common/BoardConfigCommon.mk
 -include device/xiaomi/fuxi-miuicamera/BoardConfig.mk
 
 # Display
-TARGET_SCREEN_DENSITY := 420
+# 440 dpi gives a 392 dp smallest width on the 1080x2400 panel (same as
+# choosing 392 dp in Settings > Display / Developer options on crDroid).
+TARGET_SCREEN_DENSITY := 440
 
 # Kernel
 BOOT_KERNEL_MODULES += \

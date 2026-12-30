@@ -47,8 +47,7 @@ PRODUCT_PACKAGES += \
     EuiccResFuxi \
     FrameworkResOverlayFuxi \
     SystemUIOverlayFuxi \
-    SettingsOverlayFuxi \
-    UpdaterOverlayFuxi
+    SettingsOverlayFuxi
 
 # FuxiParts
 PRODUCT_PACKAGES += \
