@@ -32,7 +32,8 @@ PRODUCT_VENDOR_PROPERTIES += \
 BUILD_FINGERPRINT := Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="fuxi-user 16 BP2A.250605.031.A3 OS3.0.310.0.WMCCNXM release-keys" \
+    BuildDesc="missi-user 16 BP2A.250605.031.A3 OS3.0.310.0.WMCCNXM release-keys" \
     BuildFingerprint=Xiaomi/fuxi/fuxi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys \
+    BuildSystemFingerprint=Xiaomi/missi/missi:16/BP2A.250605.031.A3/OS3.0.310.0.WMCCNXM:user/release-keys \
     DeviceName=fuxi \
     DeviceProduct=fuxi
