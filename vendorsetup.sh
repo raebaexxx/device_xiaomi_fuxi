@@ -1,7 +1,7 @@
 #!/bin/bash
 # Keep device-specific framework changes alive across repo sync.
 #
-# Patches in patches/ are applied to the corresponding framework repos when
+# Patches in patches/ are applied to the corresponding framework repo when
 # build/envsetup.sh is sourced. If a change is already present (committed or
 # in the working tree), nothing is done.
 
@@ -30,7 +30,6 @@ _fuxi_apply_patch() {
 
 if [ -d "$_fuxi_patches" ]; then
     _fuxi_apply_patch "frameworks/base" "$_fuxi_patches/0001-SystemUI-camera-gesture-component.patch"
-    _fuxi_apply_patch "frameworks/av" "$_fuxi_patches/0002-DolbyAtmos-keep-DAP-effects-unsuspendable.patch"
 fi
 
 unset _fuxi_top _fuxi_patches
