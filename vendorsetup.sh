@@ -28,6 +28,30 @@ _fuxi_apply_patch() {
     fi
 }
 
+# Keep the KernelSU-Next submodule's git history intact.
+# A shallow submodule makes `git rev-list --count HEAD` return 1, which
+# compiles KSU_VERSION as 30001 and drops the version tag (v0.0.0).
+# `repo sync` can recreate the shallow clone, so repair it before building.
+_fuxi_fix_ksu_shallow() {
+    local ksu="$_fuxi_top/kernel/xiaomi/sm8550/KernelSU-Next"
+
+    if [ ! -e "$ksu/.git" ]; then
+        return 0
+    fi
+    if [ "$(git -C "$ksu" rev-parse --is-shallow-repository 2>/dev/null)" != "true" ]; then
+        return 0
+    fi
+
+    echo "fuxi: KernelSU-Next is shallow, fetching full history..."
+    if git -C "$ksu" fetch --unshallow --tags; then
+        echo "fuxi: KernelSU-Next unshallowed ($(git -C "$ksu" rev-list --count HEAD 2>/dev/null) commits)"
+    else
+        echo "fuxi: WARNING: failed to unshallow KernelSU-Next; KSU version will be wrong" >&2
+    fi
+}
+
+_fuxi_fix_ksu_shallow
+
 if [ -d "$_fuxi_patches" ]; then
     _fuxi_apply_patch "frameworks/base" "$_fuxi_patches/0001-SystemUI-camera-gesture-component.patch"
 fi
