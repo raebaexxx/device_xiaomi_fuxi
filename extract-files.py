@@ -33,6 +33,9 @@ from camera_fixups import (
     CAMX_OPEN_FAIL_PATCHES,
     blob_fixup_elf_patch,
 )
+from dolby_acdb import (
+    dolby_speaker_tuning_fixup,
+)
 
 namespace_imports = [
     'device/xiaomi/sm8550-common',
@@ -80,6 +83,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/acdbdata/kalama_mtp/Tutu_acdb_cal.acdb': dolby_speaker_tuning_fixup(),
     (
         'odm/etc/camera/enhance_motiontuning.xml',
         'odm/etc/camera/night_motiontuning.xml',

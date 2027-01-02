@@ -1118,6 +1118,7 @@ odm/lib64/libgf_hal.so
 
 # Media (Dolby Vision)
 odm/etc/dolby/dax-default.xml
+odm/etc/dolby/dax-default.xml:vendor/etc/acdbdata/dax-default.xml;EXTRACT_ONLY
 odm/etc/dolby_vision.cfg
 
 # QVR configs
